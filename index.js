@@ -11,7 +11,7 @@ app.use(express.json());
 
 mongoose
   .connect(
-    "mongodb+srv://rita:ritaakter@cluster1.rdxyjsh.mongodb.net/ritaUser?appName=Cluster1"
+    "mongodb+srv://niaz:niazulalam@cluster1.rdxyjsh.mongodb.net/userinfo?appName=Cluster1"
   )
   .then(() => console.log("Connected Database"));
 
