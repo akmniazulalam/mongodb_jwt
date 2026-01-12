@@ -11,7 +11,7 @@ app.use(express.json());
 
 mongoose
   .connect(
-    "mongodb+srv://niaz:niazulalam@cluster1.rdxyjsh.mongodb.net/userinfo?appName=Cluster1"
+    "mongodb+srv://rita:ritaakter@cluster1.rdxyjsh.mongodb.net/ritaUser?appName=Cluster1"
   )
   .then(() => console.log("Connected Database"));
 
@@ -21,8 +21,7 @@ app.get("/", (req, res) => {
 
 app.post("/user", (req, res) => {
   const { name, email, password } = req.body;
-  const token = jwt.sign({id: email}, "niaz")
-  console.log(req.body);
+  const token = jwt.sign({id: email}, "laboni")
   bcrypt.hash(password, 10, (err, hash) => {
     const user = new userSchema({
       name: name,
@@ -31,9 +30,10 @@ app.post("/user", (req, res) => {
       token: token
     });
     user.save();
-    nodemailerFn(email);
+    // nodemailerFn(email);
   });
   res.send("Data Send");
+  console.log(req.body.password)
 });
 
 app.get('/user', testMiddleware, async (req, res) => {
